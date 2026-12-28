@@ -1,0 +1,1189 @@
+/* ==========================================================================
+   1. Design Variables (:root)
+   Stores all colours, fonts, spacing, rounded corners, and shadows in one
+   place so the whole site can be restyled easily from here.
+   ========================================================================== */
+:root {
+  /* Brand and surface colours */
+  --colour-navy: #0f273d;
+  --colour-navy-soft: #1a3a57;
+  --colour-teal: #0f766e;
+  --colour-teal-dark: #0b5d57;
+  --colour-teal-light: #e6f4f2;
+  --colour-teal-border: #9fd3cd;
+  --colour-bg: #f8fafc;
+  --colour-surface: #ffffff;
+  --colour-text-muted: #475569;
+  --colour-border: #e2e8f0;
+  --colour-error: #b91c1c;
+  --colour-error-bg: #fef2f2;
+  --colour-success-bg: #ecfdf5;
+  --colour-success-border: #6ee7b7;
+
+  /* System font stack (zero external downloads) */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Reusable spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
+  --space-3xl: 5rem;
+
+  /* Layout, corners, and subtle shadows */
+  --container-max: 1120px;
+  --header-height: 72px;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 8px rgba(15, 39, 61, 0.05);
+  --shadow-md: 0 12px 32px rgba(15, 39, 61, 0.08);
+  --shadow-lg: 0 20px 44px rgba(15, 39, 61, 0.12);
+}
+
+/* ==========================================================================
+   2. Base Reset & Typography
+   Evens out browser defaults, sets smooth scrolling, and defines readable
+   headings, body text, and clear keyboard focus outlines.
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--colour-navy);
+  background-color: var(--colour-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--colour-navy);
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin-bottom: var(--space-md);
+}
+
+h2 {
+  font-size: clamp(1.65rem, 3.5vw, 2.3rem);
+  margin-bottom: var(--space-sm);
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: var(--space-xs);
+}
+
+p {
+  color: var(--colour-text-muted);
+}
+
+a {
+  color: inherit;
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--colour-teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-md);
+  z-index: 200;
+  padding: 0.75rem 1rem;
+  background-color: var(--colour-navy);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-md);
+}
+
+/* ==========================================================================
+   3. Layout Helpers & Reusable Buttons
+   Controls centred page widths, vertical section rhythm, card grids, and
+   the primary, secondary, outline, and link button styles.
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.container-narrow {
+  max-width: 780px;
+}
+
+.section {
+  padding-block: var(--space-2xl);
+}
+
+.section-white {
+  background-color: var(--colour-surface);
+  border-block: 1px solid var(--colour-border);
+}
+
+.section-header {
+  max-width: 640px;
+  margin: 0 auto var(--space-xl);
+  text-align: center;
+}
+
+.section-kicker {
+  display: inline-block;
+  margin-bottom: var(--space-xs);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--colour-teal);
+}
+
+.section-lead {
+  font-size: 1.05rem;
+  margin-bottom: 0;
+}
+
+.card-grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.card {
+  background-color: var(--colour-surface);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.35rem;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-sm {
+  padding: 0.6rem 1.05rem;
+  font-size: 0.92rem;
+}
+
+.btn-lg {
+  padding: 0.9rem 1.55rem;
+  font-size: 1rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-primary {
+  background-color: var(--colour-teal);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--colour-teal-dark);
+}
+
+.btn-secondary {
+  background-color: var(--colour-surface);
+  color: var(--colour-navy);
+  border-color: var(--colour-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+  border-color: var(--colour-teal);
+  color: var(--colour-teal);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--colour-navy);
+  border-color: var(--colour-navy);
+}
+
+.btn-outline:hover {
+  background-color: var(--colour-navy);
+  color: #ffffff;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--colour-teal);
+  text-decoration: none;
+}
+
+.text-link:hover {
+  color: var(--colour-teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   4. Sticky Header & Mobile Navigation
+   Keeps the logo, links, and quote button pinned to the top. On small
+   screens the links tuck inside a slide-down drawer controlled by JS.
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--colour-border);
+}
+
+.header-inner {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+  color: var(--colour-navy);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--colour-teal) 0%, #149187 100%);
+  color: #ffffff;
+}
+
+.brand-accent {
+  color: var(--colour-teal);
+}
+
+/* Hamburger button shown on mobile only */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background-color: var(--colour-surface);
+  color: var(--colour-navy);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.menu-toggle .icon-close {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+.menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+/* Mobile dropdown menu (hidden until JS adds .is-open) */
+.site-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: var(--space-md) 1.25rem var(--space-lg);
+  background-color: var(--colour-surface);
+  border-bottom: 1px solid var(--colour-border);
+  box-shadow: var(--shadow-md);
+}
+
+.site-nav.is-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.65rem 0.5rem;
+  font-weight: 600;
+  color: var(--colour-navy);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.nav-list a:hover {
+  background-color: var(--colour-teal-light);
+  color: var(--colour-teal);
+}
+
+.nav-cta {
+  width: 100%;
+}
+
+/* ==========================================================================
+   5. Hero Section & Decorative Checklist Card
+   Styles the opening headline, action buttons, 3 trust points, and the
+   pure CSS/SVG preview panel used in place of stock photography.
+   ========================================================================== */
+.hero {
+  padding-block: var(--space-xl) var(--space-2xl);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(15, 118, 110, 0.1) 0%, transparent 45%),
+    linear-gradient(180deg, #ffffff 0%, var(--colour-bg) 100%);
+  overflow-x: clip;
+}
+
+.hero-grid {
+  display: grid;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: var(--space-md);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--colour-teal);
+  background-color: var(--colour-teal-light);
+  border: 1px solid var(--colour-teal-border);
+  border-radius: var(--radius-pill);
+}
+
+.hero-subtitle {
+  font-size: 1.08rem;
+  max-width: 540px;
+  margin-bottom: var(--space-lg);
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xl);
+}
+
+.trust-list {
+  list-style: none;
+  padding: var(--space-md) 0 0;
+  margin: 0;
+  border-top: 1px solid var(--colour-border);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: var(--space-sm);
+}
+
+.trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--colour-navy);
+}
+
+.trust-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--colour-teal-light);
+  color: var(--colour-teal);
+}
+
+/* CSS preview card on the right side (below text on mobile) */
+.hero-visual {
+  position: relative;
+  max-width: 440px;
+  width: 100%;
+  margin-inline: auto;
+  padding-bottom: 1.25rem;
+}
+
+.visual-backdrop {
+  position: absolute;
+  inset: -14px -10px 6px 14px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, #d7efec 0%, #e8f1f8 100%);
+  transform: rotate(2.5deg);
+}
+
+.checklist-card {
+  position: relative;
+  background-color: var(--colour-surface);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.checklist-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--colour-border);
+}
+
+.checklist-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background-color: var(--colour-teal-light);
+  color: var(--colour-teal);
+}
+
+.checklist-title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--colour-navy);
+}
+
+.checklist-meta {
+  margin: 0.1rem 0 0;
+  font-size: 0.82rem;
+  color: var(--colour-text-muted);
+}
+
+.checklist-items {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-lg);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.checklist-items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.94rem;
+  color: var(--colour-navy);
+}
+
+.check-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background-color: var(--colour-teal);
+  color: #ffffff;
+}
+
+.checklist-footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--colour-border);
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--colour-text-muted);
+}
+
+.stat-value {
+  font-size: 1.05rem;
+  color: var(--colour-navy);
+}
+
+.floating-note {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: -0.9rem;
+  margin-left: 1rem;
+  padding: 0.5rem 0.9rem;
+  background-color: var(--colour-navy);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+}
+
+.note-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #34d399;
+}
+
+/* ==========================================================================
+   6. Services Section
+   Formats the 3 service cards with consistent icon tiles, bullet checklists,
+   and links aligned cleanly at the bottom of each card.
+   ========================================================================== */
+.service-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--colour-bg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--colour-teal-border);
+}
+
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-md);
+  border-radius: var(--radius-sm);
+  background-color: var(--colour-teal-light);
+  color: var(--colour-teal);
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-lg);
+  display: grid;
+  gap: 0.55rem;
+}
+
+.feature-list li {
+  position: relative;
+  padding-left: 1.35rem;
+  font-size: 0.94rem;
+  color: var(--colour-navy);
+}
+
+.feature-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--colour-teal);
+}
+
+/* ==========================================================================
+   7. Starting Prices Section
+   Styles the 3 GBP guide price tiers, highlighting the middle card gently
+   with a teal border and keeping action buttons aligned along the bottom.
+   ========================================================================== */
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-card .btn {
+  margin-top: auto;
+}
+
+.pricing-featured {
+  border: 2px solid var(--colour-teal);
+  box-shadow: var(--shadow-md);
+}
+
+.pricing-top {
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--colour-border);
+}
+
+.guide-pill {
+  display: inline-block;
+  margin-bottom: var(--space-sm);
+  padding: 0.25rem 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--colour-navy);
+  background-color: var(--colour-bg);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-pill);
+}
+
+.guide-pill-accent {
+  color: var(--colour-teal);
+  background-color: var(--colour-teal-light);
+  border-color: var(--colour-teal-border);
+}
+
+.price {
+  margin: 0.35rem 0 var(--space-xs);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--colour-text-muted);
+}
+
+.price-amount {
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--colour-navy);
+  vertical-align: -0.08em;
+}
+
+.price-unit {
+  font-size: 1rem;
+  color: var(--colour-text-muted);
+}
+
+.pricing-desc {
+  margin-bottom: 0;
+  font-size: 0.94rem;
+}
+
+.pricing-disclaimer {
+  margin: var(--space-lg) auto 0;
+  max-width: 680px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   8. FAQ Accordion Section
+   Builds clean expandable question rows with a rotating arrow icon when
+   an answer is opened by JavaScript.
+   ========================================================================== */
+.faq-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.faq-item {
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-md);
+  background-color: var(--colour-bg);
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.faq-item.is-open {
+  border-color: var(--colour-teal-border);
+  background-color: var(--colour-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-item h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: 1.15rem 1.25rem;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--colour-navy);
+  cursor: pointer;
+}
+
+.faq-trigger:hover {
+  color: var(--colour-teal);
+}
+
+.faq-chevron {
+  color: var(--colour-teal);
+  transition: transform 0.22s ease;
+}
+
+.faq-trigger[aria-expanded="true"] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-panel-inner {
+  padding: 0 1.25rem 1.2rem;
+}
+
+.faq-panel-inner p {
+  margin-bottom: 0;
+  font-size: 0.97rem;
+}
+
+/* ==========================================================================
+   9. Quote Enquiry Form & Validation States
+   Styles the side-by-side contact panel, form inputs, red inline error
+   messages, and the green confirmation banner for demo submissions.
+   ========================================================================== */
+.quote-section {
+  background: linear-gradient(180deg, var(--colour-bg) 0%, #eef5f4 100%);
+}
+
+.quote-grid {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.quote-intro .section-lead {
+  margin-bottom: var(--space-lg);
+}
+
+.quick-contact-card {
+  padding: var(--space-lg);
+  background-color: var(--colour-surface);
+  border: 1px solid var(--colour-border);
+  border-radius: var(--radius-md);
+}
+
+.quick-contact-title {
+  font-weight: 700;
+  color: var(--colour-navy);
+  margin-bottom: var(--space-sm);
+}
+
+.quick-contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.quick-contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+  color: var(--colour-navy);
+}
+
+.quick-contact-list svg {
+  color: var(--colour-teal);
+}
+
+.quick-contact-list a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.quick-contact-list a:hover {
+  color: var(--colour-teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form-card {
+  box-shadow: var(--shadow-md);
+}
+
+.form-row {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.form-group {
+  margin-bottom: var(--space-md);
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--colour-navy);
+}
+
+.required-mark {
+  color: var(--colour-teal);
+}
+
+.optional-label {
+  font-weight: 400;
+  color: var(--colour-text-muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.78rem 0.9rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--colour-navy);
+  background-color: var(--colour-surface);
+  border: 1.5px solid var(--colour-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--colour-teal);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+}
+
+/* Error styling toggled by JavaScript when validation fails */
+.form-group .is-invalid {
+  border-color: var(--colour-error);
+  background-color: var(--colour-error-bg);
+}
+
+.form-group .is-invalid:focus {
+  border-color: var(--colour-error);
+  box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.15);
+}
+
+.field-error {
+  margin: 0.35rem 0 0;
+  min-height: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--colour-error);
+}
+
+.field-error:empty {
+  display: none;
+}
+
+/* Demo confirmation banner shown after a valid submit */
+.form-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin-bottom: var(--space-lg);
+  padding: 1rem;
+  background-color: var(--colour-success-bg);
+  border: 1.5px solid var(--colour-success-border);
+  border-radius: var(--radius-sm);
+  color: var(--colour-navy);
+}
+
+.form-banner[hidden] {
+  display: none;
+}
+
+.banner-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--colour-teal);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.banner-title {
+  margin: 0 0 0.2rem;
+  font-weight: 700;
+  color: var(--colour-navy);
+}
+
+.banner-text {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--colour-navy);
+}
+
+.form-note {
+  margin: var(--space-sm) 0 0;
+  text-align: center;
+  font-size: 0.84rem;
+}
+
+/* ==========================================================================
+   10. Footer
+   Dark slate navy base with contact placeholders, service areas, quick
+   links, and a prominent concept demo disclaimer pill.
+   ========================================================================== */
+.site-footer {
+  background-color: var(--colour-navy);
+  color: #e2e8f0;
+  padding-block: var(--space-2xl) var(--space-lg);
+}
+
+.footer-grid {
+  display: grid;
+  gap: var(--space-xl);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.brand-light {
+  color: #ffffff;
+  margin-bottom: var(--space-sm);
+}
+
+.footer-copy {
+  margin-bottom: 0;
+  max-width: 320px;
+  font-size: 0.94rem;
+  color: #cbd5e1;
+}
+
+.footer-heading {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: var(--space-sm);
+}
+
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.93rem;
+  color: #cbd5e1;
+}
+
+.footer-list a {
+  text-decoration: none;
+  color: #cbd5e1;
+}
+
+.footer-list a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+  font-size: 0.88rem;
+  color: #cbd5e1;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: inherit;
+}
+
+.demo-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   11. Responsive Breakpoints (Tablet & Desktop)
+   Mobile styles come first above; these queries widen the layout neatly
+   for tablets (640px+) and desktops (900px+).
+   ========================================================================== */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 1.75rem;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding-block: var(--space-3xl);
+  }
+
+  /* Switch from hamburger dropdown to horizontal desktop navigation */
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-nav,
+  .site-nav.is-open {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .nav-list a {
+    padding: 0.45rem 0.75rem;
+  }
+
+  .nav-cta {
+    width: auto;
+  }
+
+  /* Multi-column desktop layouts */
+  .hero {
+    padding-block: var(--space-2xl) var(--space-3xl);
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--space-3xl);
+  }
+
+  .card-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .quote-grid {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--space-2xl);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 0.9fr 0.8fr;
+  }
+}
+
+/* ==========================================================================
+   12. Reduced Motion Preference
+   Respects visitors who ask their operating system to minimise animations.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
